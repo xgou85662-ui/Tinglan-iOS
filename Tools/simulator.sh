@@ -10,7 +10,7 @@ phones = [d for runtime in sorted(devices, reverse=True) if "iOS" in runtime for
 print(next((d["udid"] for d in phones if d["name"] in ("iPhone 16e", "iPhone 17", "iPhone SE (3rd generation)")), phones[0]["udid"]))')"
 xcodebuild build -project Tinglan.xcodeproj -scheme Tinglan -configuration Debug \
   -destination "generic/platform=iOS Simulator" -derivedDataPath "$RUNNER_TEMP/sim" \
-  ONLY_ACTIVE_ARCH=YES ARCHS=arm64 CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -quiet
+  ONLY_ACTIVE_ARCH=YES ARCHS="$(uname -m)" CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO -quiet
 xcrun simctl bootstatus "$UDID" -b
 xcrun simctl install "$UDID" "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/Tinglan.app"
 xcrun simctl launch "$UDID" io.github.xgou85662.Tinglan -AppleLanguages '(zh-Hans)' -AppleLocale zh_CN
