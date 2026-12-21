@@ -4,6 +4,12 @@ struct StartPage: View {
     @ObservedObject var browser: Browser
     @ObservedObject var live: LiveSession
     @Binding var panel: Panel?
+    @Environment(\.colorScheme) private var scheme
+    private var headerInk: Color { scheme == .dark ? .white : .ink }
+    private var sky: Color {
+        scheme == .dark ? Color(red: 11/255, green: 32/255, blue: 54/255)
+            : Color(red: 244/255, green: 249/255, blue: 249/255)
+    }
     private let links: [(String, String, String, Color)] = [
         ("YouTube", "https://m.youtube.com/live", "play.rectangle.fill", Color(red: 0.89, green: 0.14, blue: 0.20)),
         ("Twitch", "https://m.twitch.tv/", "gamecontroller.fill", Color(red: 0.48, green: 0.28, blue: 0.81)),
@@ -63,8 +69,11 @@ struct StartPage: View {
                 }
             }.padding(.bottom, 28).frame(maxWidth: 660).frame(maxWidth: .infinity)
         }
-        .background(alignment: .top) {
-            Color(red: 0.957, green: 0.976, blue: 0.976).frame(height: 38).ignoresSafeArea(edges: .top)
+        .background {
+            VStack(spacing: 0) {
+                sky.frame(height: 110)
+                Spacer(minLength: 0)
+            }.ignoresSafeArea(edges: .top)
         }
     }
 
@@ -85,13 +94,13 @@ struct StartPage: View {
                             Image(systemName: "gearshape").frame(width: 34, height: 42)
                         }.accessibilityLabel("设置")
                     }
-                    .foregroundStyle(Color.ink).padding(.horizontal, 23).padding(.top, 2)
+                    .foregroundStyle(headerInk).padding(.horizontal, 23).padding(.top, 2)
                 }
                 .overlay(alignment: .leading) {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("听澜").font(.system(size: 41, weight: .heavy, design: .rounded)).tracking(3)
                         Text("直播翻译浏览器").font(.subheadline.weight(.medium)).tracking(1.3)
-                    }.foregroundStyle(Color.ink).padding(.leading, 26).padding(.bottom, 5)
+                    }.foregroundStyle(headerInk).padding(.leading, 26).padding(.bottom, 5)
                 }
             Button { panel = .address } label: {
                 HStack(spacing: 11) {

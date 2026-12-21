@@ -1,1 +1,7 @@
-{"images":[{"filename":"Coast.png","idiom":"universal","scale":"1x"}],"info":{"author":"xcode","version":1}}
+{
+  "images": [
+    {"filename":"Coast.png","idiom":"universal","scale":"1x"},
+    {"filename":"Night.png","idiom":"universal","scale":"1x","appearances":[{"appearance":"luminosity","value":"dark"}]}
+  ],
+  "info":{"author":"xcode","version":1}
+}
