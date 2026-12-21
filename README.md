@@ -1,10 +1,12 @@
 # 听澜 · 直播翻译浏览器
 
+**[下载最新版未签名 IPA](https://github.com/xgou85662-ui/Tinglan-iOS/releases/latest/download/Tinglan-1.0.0-unsigned.ipa)**　[发布页与校验值](https://github.com/xgou85662-ui/Tinglan-iOS/releases/latest)　[安装说明](https://github.com/xgou85662-ui/Tinglan-iOS/releases/latest/download/Install-zh-CN.txt)
+
 在 iPhone 或 iPad 上打开直播，点 **实时翻译**，一边播放一边读中文字幕。要求 iOS / iPadOS 18.0 或更高版本。默认日语 → 简体中文，也可选英语、韩语、法语、西班牙语、德语。语言支持取决于设备和系统提供的本机模型。
 
 ## 安装与第一次使用
 
-1. 在 [Actions](https://github.com/xgou85662-ui/Tinglan-iOS/actions/workflows/build-unsigned-ipa.yml) 中打开最近一次成功构建，登录后下载 `unsigned-ipa` 并解压。已经拿到 IPA 可跳过这步。
+1. 打开 [最新版发布页](https://github.com/xgou85662-ui/Tinglan-iOS/releases/latest)，在 Assets 中下载以 `.ipa` 结尾的文件，无需登录 GitHub。
 2. **未签名 IPA 无法直接安装**。使用 [Sideloadly](https://sideloadly.io/) 或 [AltStore Classic](https://altstore.io/) 在自己的电脑上用 Apple 账号重签。Windows 上按 Sideloadly 官网提示安装需要的 Apple 组件。用 USB 连接手机并信任电脑，把 IPA 拖入 Sideloadly，确认设备和账号后点 Start。
 3. 按设备提示在“设置 → 通用 → VPN 与设备管理”信任对应开发者。如系统要求，前往“设置 → 隐私与安全性 → [开发者模式](https://developer.apple.com/documentation/xcode/enabling-developer-mode-on-a-device)”启用、重启并确认。免费个人签名[有效期为 7 天](https://developer.apple.com/help/account/basics/about-your-developer-account)，到期前用同一账号和应用标识重新签名或刷新。
 4. 打开听澜，点 **本机试译**，让系统准备翻译语言包。可在飞行模式下修改原文试译，确认文字翻译可离线使用。此步骤不测试声音采集。
