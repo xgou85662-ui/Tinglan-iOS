@@ -4,10 +4,15 @@ on:
     branches: [main]
     paths-ignore: ["**.md", "Artwork/**", "docs/**"]
   workflow_dispatch:
+    inputs:
+      modern:
+        description: Use macOS 26 and Xcode 26.6
+        type: boolean
+        default: false
 permissions:
   contents: read
 env:
-  XCODE_PATH: /Applications/Xcode_26.6.app
+  XCODE_PATH: ${{ inputs.modern && '/Applications/Xcode_26.6.app' || '/Applications/Xcode_26.3.app' }}
   HOMEBREW_NO_AUTO_UPDATE: "1"
   SCHEME: Tinglan
   PRODUCT_NAME: Tinglan
@@ -15,7 +20,7 @@ env:
 jobs:
   build:
     name: Build and verify iOS
-    runs-on: macos-26
+    runs-on: ${{ inputs.modern && 'macos-26' || 'macos-15' }}
     timeout-minutes: 28
     steps:
       - uses: actions/checkout@v4
