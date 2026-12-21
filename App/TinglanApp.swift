@@ -6,7 +6,7 @@ struct TinglanApp: App {
 }
 
 extension Color {
-    static let lagun = Color(red: 0.02, green: 0.40, blue: 0.48)
+    static let lagoon = Color(red: 0.02, green: 0.40, blue: 0.48)
     static let ink = Color(red: 0.055, green: 0.20, blue: 0.28)
     static let sea = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark ? UIColor(red: 0.37, green: 0.85, blue: 0.81, alpha: 1)
@@ -160,7 +160,7 @@ struct PlayerScreen: View {
                     Image(systemName: live.active ? "stop.fill" : "waveform")
                     Text(live.active ? "停止翻译" : "实时翻译").lineLimit(1)
                 }.font(.subheadline.bold()).foregroundStyle(.white).padding(.horizontal, 16)
-                 .frame(height: 44).background(live.active ? Color(red: 0.72, green: 0.24, blue: 0.20) : .lagun, in: Capsule())
+                 .frame(height: 44).background(live.active ? Color(red: 0.72, green: 0.24, blue: 0.20) : .lagoon, in: Capsule())
             }
         }.frame(maxWidth: 720)
         .padding(.horizontal, 12).padding(.vertical, vertical == .compact ? 3 : 9)

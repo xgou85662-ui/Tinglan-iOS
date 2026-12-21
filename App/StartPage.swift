@@ -8,7 +8,7 @@ struct StartPage: View {
         ("YouTube", "https://m.youtube.com/live", "play.rectangle.fill", Color(red: 0.89, green: 0.14, blue: 0.20)),
         ("Twitch", "https://m.twitch.tv/", "gamecontroller.fill", Color(red: 0.48, green: 0.28, blue: 0.81)),
         ("哔哩哔哩", "https://live.bilibili.com/", "tv.fill", Color(red: 0.90, green: 0.32, blue: 0.55)),
-        ("Niconico", "https://live.nicovideo.jp/", "antenna.radiowaves.left.and.right", .lagun)
+        ("Niconico", "https://live.nicovideo.jp/", "antenna.radiowaves.left.and.right", .lagoon)
     ]
 
     var body: some View {
@@ -85,13 +85,13 @@ struct StartPage: View {
                             Image(systemName: "gearshape").frame(width: 34, height: 42)
                         }.accessibilityLabel("设置")
                     }
-                    .foregroundStyle(.ink).padding(.horizontal, 23).padding(.top, 2)
+                    .foregroundStyle(Color.ink).padding(.horizontal, 23).padding(.top, 2)
                 }
                 .overlay(alignment: .leading) {
                     VStack(alignment: .leading, spacing: 5) {
                         Text("听澜").font(.system(size: 41, weight: .heavy, design: .rounded)).tracking(3)
                         Text("直播翻译浏览器").font(.subheadline.weight(.medium)).tracking(1.3)
-                    }.foregroundStyle(.ink).padding(.leading, 26).padding(.bottom, 5)
+                    }.foregroundStyle(Color.ink).padding(.leading, 26).padding(.bottom, 5)
                 }
             Button { panel = .address } label: {
                 HStack(spacing: 11) {
@@ -99,7 +99,7 @@ struct StartPage: View {
                     Text("搜索或输入直播网址").foregroundStyle(.secondary).lineLimit(1)
                     Spacer()
                     Image(systemName: "arrow.right").font(.system(size: 15, weight: .bold))
-                        .foregroundStyle(.white).frame(width: 34, height: 34).background(Color.lagun, in: Circle())
+                        .foregroundStyle(.white).frame(width: 34, height: 34).background(Color.lagoon, in: Circle())
                 }.padding(.leading, 18).padding(.trailing, 11).frame(height: 56).tile(28)
                 .shadow(color: .ink.opacity(0.11), radius: 12, y: 5)
             }.buttonStyle(.plain).padding(.horizontal, 20)

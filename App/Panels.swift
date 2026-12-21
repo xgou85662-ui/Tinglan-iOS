@@ -19,7 +19,7 @@ struct SourceChooser: View {
                             input = option
                         } label: {
                             HStack(spacing: 12) {
-                                Image(systemName: option.symbol).frame(width: 24).foregroundStyle(.sea)
+                                Image(systemName: option.symbol).frame(width: 24).foregroundStyle(Color.sea)
                                 VStack(alignment: .leading, spacing: 4) {
                                     Text(option.title).font(.subheadline.bold()).foregroundStyle(.primary)
                                     Text(option.explanation).font(.caption).foregroundStyle(.secondary)

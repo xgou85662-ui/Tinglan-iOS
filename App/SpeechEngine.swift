@@ -4,7 +4,7 @@ import Speech
 @MainActor
 final class SpeechEngine {
     typealias Update = @MainActor (String, Bool) -> Void
-    typealias Failure = @MainActor (String) -> Void
+    typealias Failure = @MainActor @Sendable (String) -> Void
 
     private let update: Update
     private let failure: Failure

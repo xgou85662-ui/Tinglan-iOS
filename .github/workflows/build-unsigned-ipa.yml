@@ -38,6 +38,8 @@ jobs:
           node Tests/captions.cjs
           xcrun swiftc App/Core.swift Tests/main.swift -o "$RUNNER_TEMP/check-core"
           "$RUNNER_TEMP/check-core"
+          xcrun swiftc App/PCM.swift Tests/AudioCheck.swift -o "$RUNNER_TEMP/check-audio"
+          "$RUNNER_TEMP/check-audio"
       - name: Archive for iOS
         run: |
           set -euo pipefail
