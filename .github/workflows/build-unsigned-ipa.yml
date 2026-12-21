@@ -1,0 +1,75 @@
+name: Build unsigned IPA
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md", "Artwork/**", "docs/**"]
+  workflow_dispatch:
+permissions:
+  contents: read
+env:
+  XCODE_PATH: /Applications/Xcode_26.6.app
+  HOMEBREW_NO_AUTO_UPDATE: "1"
+  SCHEME: Tinglan
+  PRODUCT_NAME: Tinglan
+
+jobs:
+  build:
+    name: Build and verify iOS
+    runs-on: macos-26
+    timeout-minutes: 28
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Select Xcode and generate project
+        run: |
+          set -euo pipefail
+          sw_vers
+          uname -m
+          ls -d /Applications/Xcode*.app
+          sudo xcode-select -s "$XCODE_PATH"
+          xcodebuild -version
+          command -v xcodegen || brew install xcodegen
+          xcodegen generate
+          plutil -lint App/Info.plist
+      - name: Test caption pipeline and URL routing
+        run: |
+          set -euo pipefail
+          node Tests/captions.cjs
+          xcrun swiftc App/Core.swift Tests/main.swift -o "$RUNNER_TEMP/check-core"
+          "$RUNNER_TEMP/check-core"
+      - name: Archive for iOS
+        run: |
+          set -euo pipefail
+          xcodebuild archive -project Tinglan.xcodeproj -scheme "$SCHEME" \
+            -configuration Release -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/App.xcarchive" -derivedDataPath "$RUNNER_TEMP/dd" \
+            CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO CODE_SIGNING_ALLOWED=NO \
+            -quiet 2>&1 | tee "$RUNNER_TEMP/build.log"
+      - name: Create and validate unsigned IPA
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/App.xcarchive/Products/Applications/Tinglan.app"
+          test -f "$APP/CaptionReader.js"
+          test -f "$APP/Assets.car"
+          mkdir -p "$RUNNER_TEMP/out/Payload"
+          ditto "$APP" "$RUNNER_TEMP/out/Payload/Tinglan.app"
+          cd "$RUNNER_TEMP/out"
+          zip -qry Tinglan-unsigned.ipa Payload
+          bash "$GITHUB_WORKSPACE/Tools/verify_ipa.sh" Tinglan-unsigned.ipa
+          shasum -a 256 Tinglan-unsigned.ipa
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unsigned-ipa
+          path: ${{ runner.temp }}/out/Tinglan-unsigned.ipa
+          retention-days: 30
+          if-no-files-found: error
+      - name: Launch on iOS simulator
+        run: bash Tools/simulator.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: simulator
+          path: ${{ runner.temp }}/screens/
+          if-no-files-found: warn
+          retention-days: 14

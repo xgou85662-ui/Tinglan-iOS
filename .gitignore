@@ -1,0 +1,14 @@
+.local/
+out/
+*.ipa
+*.xcarchive
+*.xcuserstate
+xcuserdata/
+*.xcodeproj/
+DerivedData/
+.DS_Store
+*.mobileprovision
+*.p12
+*.cer
+.env
+*.log
