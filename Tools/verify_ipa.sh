@@ -24,5 +24,5 @@ if command -v lipo >/dev/null; then
   trap 'rm -f "$binary"' EXIT
   unzip -p "$IPA" Payload/Tinglan.app/Tinglan > "$binary"
   lipo -info "$binary"
-  lipo -verify_arch arm64 "$binary"
+  lipo "$binary" -verify_arch arm64
 fi
