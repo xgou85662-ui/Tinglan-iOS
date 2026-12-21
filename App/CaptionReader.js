@@ -3,12 +3,13 @@
 (() => {
   "use strict";
   const channel = window.webkit.messageHandlers.tinglan;
-  let selected, last = "", token = "", idle = 0;
+  let selected, restore = false, last = "", token = "", idle = 0;
   const frame = Math.random().toString(36).slice(2);
   const clean = value => String(value || "").replace(/\s+/g, " ").trim().slice(-360);
   function release() {
-    if (selected && selected.mode === "hidden") selected.mode = "disabled";
+    if (restore && selected && selected.mode === "hidden") selected.mode = "disabled";
     selected = null;
+    restore = false;
     last = "";
   }
   function tracks(media, language) {
@@ -17,11 +18,12 @@
       (String(item.language || "").toLowerCase().split("-")[0] === language ||
        (!item.language && item.mode === "showing")));
     const track = valid.find(t => t.mode === "showing") || valid[0];
-    if (track !== selected) release();
+    if ((track || null) !== selected) release();
     if (!track) return;
+    selected = track;
     if (track.mode === "disabled") {
       track.mode = "hidden";
-      selected = track;
+      restore = true;
     }
     const cues = Array.from(track.activeCues || []).slice(-3);
     if (!cues.length) return;
